@@ -1,0 +1,186 @@
+{
+  "response": "dlst",
+  "y_label": "Δ LST (°C)",
+  "cell_size": 90,
+  "block_size_m": 270,
+  "n_blocks": 28,
+  "built_threshold": 0.5,
+  "none_threshold": 0.05,
+  "stable_quantile": 0.5,
+  "change_thresholds": {
+    "SAVI": 0.033510706636209656,
+    "DBSI": 0.03627878461498352
+  },
+  "controls": [
+    "SAVI"
+  ],
+  "change_indices": [
+    "SAVI",
+    "DBSI"
+  ],
+  "groups": {
+    "built": {
+      "n": 16,
+      "mean": -1.4548916006828443,
+      "median": -1.4936747399997339,
+      "p2_5": -2.5046431659373116,
+      "p97_5": 0.024179326667317425
+    },
+    "changed": {
+      "n": 67,
+      "mean": 2.9475811638284397,
+      "median": 2.6583334066661406,
+      "p2_5": -0.9347968216665326,
+      "p97_5": 7.012635326374788
+    },
+    "stable": {
+      "n": 52,
+      "mean": 1.04445735328088,
+      "median": 1.24788587125015,
+      "p2_5": -1.0380404102707534,
+      "p97_5": 2.5743759167918983
+    }
+  },
+  "contrasts": {
+    "built_vs_stable": {
+      "diff": -2.4993489539637244,
+      "cliffs_delta": -0.9302884615384616,
+      "p_mannwhitney": 2.29741924459296e-08
+    },
+    "changed_vs_stable": {
+      "diff": 1.9031238105475596,
+      "cliffs_delta": 0.5683122847301951,
+      "p_mannwhitney": 1.1502446365703137e-07
+    },
+    "built_vs_changed": {
+      "diff": -4.402472764511284,
+      "cliffs_delta": -0.9738805970149254,
+      "p_mannwhitney": 1.7424674161875514e-09
+    }
+  },
+  "sufficiency": {
+    "stable_range": [
+      -1.0380404102707534,
+      2.5743759167918983
+    ],
+    "built_mean_outside": true,
+    "share_built_above": 0.0,
+    "share_built_below": 0.8125
+  },
+  "dose_response": [
+    {
+      "class": "≤5%",
+      "n": 52,
+      "mean": 1.04445735328088,
+      "ci_half": 0.2780758415584388
+    },
+    {
+      "class": "5%–25%",
+      "n": 35,
+      "mean": 1.8932763113233062,
+      "ci_half": 0.7557842728004835
+    },
+    {
+      "class": "25–50%",
+      "n": 13,
+      "mean": 0.08434037384669621,
+      "ci_half": 0.6164219692086709
+    },
+    {
+      "class": "50–75%",
+      "n": 14,
+      "mean": -1.4681830408399674,
+      "ci_half": 0.4022004594260035
+    },
+    {
+      "class": "≥75%",
+      "n": 2,
+      "mean": -1.3618515195829843,
+      "ci_half": 0.627208252417365
+    }
+  ],
+  "model": {
+    "predictors": [
+      "frac_new",
+      "lst_t1",
+      "SAVI_t1"
+    ],
+    "coef": {
+      "frac_new": -1.9819040511291475,
+      "lst_t1": -0.36802486222006436,
+      "SAVI_t1": 13.598948450694001
+    },
+    "intercept": 15.727051979345202,
+    "r2": 0.7272270010694629,
+    "r2_adj": 0.7199205814552521,
+    "n_cells": 116,
+    "excluded_changed_cells": 67,
+    "coef_frac_new_unadjusted": -4.011167895489726,
+    "r2_unadjusted": 0.24254365434390546
+  },
+  "naive": {
+    "n_built": 16,
+    "n_none": 119,
+    "mean_dlst_built": -1.4548916006828443,
+    "mean_dlst_none": 2.1159640365303463,
+    "diff": -3.5708556372131905,
+    "cliffs_delta": -0.9548319327731093,
+    "p_mannwhitney": 6.225444660754441e-10
+  },
+  "stratified": {
+    "rows": [
+      {
+        "stratum": "cooler third (T1)",
+        "n_built": 0,
+        "n_none": 9,
+        "mean_dlst_built": null,
+        "mean_dlst_none": 1.991401045370655,
+        "diff": null
+      },
+      {
+        "stratum": "middle third (T1)",
+        "n_built": 2,
+        "n_none": 25,
+        "mean_dlst_built": -0.09378983583282405,
+        "mean_dlst_none": 1.2842684891669405,
+        "diff": -1.3780583249997644
+      },
+      {
+        "stratum": "hotter third (T1)",
+        "n_built": 14,
+        "n_none": 18,
+        "mean_dlst_built": -1.6493347099471332,
+        "mean_dlst_none": 0.23791448517201974,
+        "diff": -1.887249195119153
+      }
+    ],
+    "weighted_diff": -1.8236003363542295,
+    "lst_t1_cuts": [
+      43.32214934407833,
+      45.564788329682195
+    ]
+  },
+  "ci": {
+    "b_frac_new": [
+      -2.8708341788649547,
+      -0.7198914464516103
+    ],
+    "r2": [
+      0.5897234467675693,
+      0.8455129707554575
+    ],
+    "built_vs_stable": [
+      -3.193327815963157,
+      -1.9231898051490537
+    ],
+    "changed_vs_stable": [
+      0.779736646767381,
+      2.9032187055508207
+    ],
+    "naive_diff": [
+      -4.458516527242298,
+      -2.8569385804103584
+    ]
+  },
+  "cell_xy_crs": "EPSG:32724"
+}
