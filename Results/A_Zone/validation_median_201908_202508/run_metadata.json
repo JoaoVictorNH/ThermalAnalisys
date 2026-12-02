@@ -1,0 +1,304 @@
+{
+  "framework_version": "0.03",
+  "created_utc": "2026-10-25T03:39:15+00:00",
+  "site_name": "A_Zone",
+  "export_crs": "EPSG:32724",
+  "export_folder": "Data",
+  "periods": {
+    "t1": {
+      "start_date": "2019-06-01",
+      "end_date": "2019-12-31",
+      "landsat_type": "L8+L9",
+      "cloud_cover": 1,
+      "landsat_id": "LC08_218063_20190810",
+      "sentinel2_id": "20190810T131251_20190810T131246_T24MUB"
+    },
+    "t2": {
+      "start_date": "2025-06-01",
+      "end_date": "2025-12-31",
+      "landsat_type": "L8+L9",
+      "cloud_cover": 1,
+      "landsat_id": "LC08_218062_20250927",
+      "sentinel2_id": "20250927T131301_20250927T131257_T24MUA"
+    }
+  },
+  "dates_used": {
+    "t1": {
+      "landsat": "2019-08-10",
+      "sentinel2": "2019-08-10",
+      "composite": false,
+      "thermal_window": [
+        "2019-08-01",
+        "2019-10-31"
+      ],
+      "thermal_days": [
+        "2019-08-10",
+        "2019-08-26",
+        "2019-09-11",
+        "2019-09-27",
+        "2019-10-13",
+        "2019-10-29"
+      ],
+      "thermal_composite": true
+    },
+    "t2": {
+      "landsat": "2025-09-27",
+      "sentinel2": "2025-09-27",
+      "composite": false,
+      "thermal_window": [
+        "2025-08-01",
+        "2025-10-31"
+      ],
+      "thermal_days": [
+        "2025-08-18",
+        "2025-09-03",
+        "2025-09-11",
+        "2025-09-27",
+        "2025-10-05",
+        "2025-10-29"
+      ],
+      "thermal_composite": true
+    }
+  },
+  "thermal_reference": "urban perimeter (separate geometry)",
+  "suhi_definition": "z = (LST - mu_ref) / sigma_ref; mu, sigma over the thermal reference, permanent water (JRC GSW occurrence >= 50 %) excluded; classes after Deng et al. (2023)",
+  "lst_source": "Landsat C2 L2 ST_B10 (DN*0.00341802+149-273.15), 30 m",
+  "thermal_composition": {
+    "mode": "seasonal_median",
+    "landsat_type": "L8+L9",
+    "cloud_cover": 10,
+    "windows": {
+      "t1": [
+        "2019-08-01",
+        "2019-10-31"
+      ],
+      "t2": [
+        "2025-08-01",
+        "2025-10-31"
+      ]
+    },
+    "periods": {
+      "t1": {
+        "days": [
+          "2019-08-10",
+          "2019-08-26",
+          "2019-09-11",
+          "2019-09-27",
+          "2019-10-13",
+          "2019-10-29"
+        ],
+        "product_ids": [
+          "LC08_L2SP_218062_20190810_20200827_02_T1",
+          "LC08_L2SP_218063_20190810_20200827_02_T1",
+          "LC08_L2SP_218062_20190826_20200826_02_T1",
+          "LC08_L2SP_218062_20190911_20200826_02_T1",
+          "LC08_L2SP_218063_20190911_20200826_02_T1",
+          "LC08_L2SP_218063_20190927_20200825_02_T1",
+          "LC08_L2SP_218062_20191013_20200825_02_T1",
+          "LC08_L2SP_218063_20191013_20200825_02_T1",
+          "LC08_L2SP_218062_20191029_20200825_02_T1",
+          "LC08_L2SP_218063_20191029_20200825_02_T1"
+        ],
+        "scene_clouds": [
+          2.1,
+          0,
+          6.28,
+          5.4,
+          6.14,
+          0.31,
+          6.26,
+          0.67,
+          5.03,
+          0.03
+        ],
+        "sensors": [
+          "Landsat 8"
+        ],
+        "valid_days": {
+          "perimeter": {
+            "min": 3,
+            "mean": 5.552116011886667,
+            "share_lt3": 0
+          },
+          "roi": {
+            "min": 4,
+            "mean": 5.630673566424906,
+            "share_lt3": 0
+          }
+        }
+      },
+      "t2": {
+        "days": [
+          "2025-08-18",
+          "2025-09-03",
+          "2025-09-11",
+          "2025-09-27",
+          "2025-10-05",
+          "2025-10-29"
+        ],
+        "product_ids": [
+          "LC09_L2SP_218062_20250818_20250820_02_T1",
+          "LC09_L2SP_218063_20250818_20250820_02_T1",
+          "LC09_L2SP_218062_20250903_20250904_02_T1",
+          "LC09_L2SP_218063_20250903_20250904_02_T1",
+          "LC08_L2SP_218063_20250911_20250919_02_T1",
+          "LC08_L2SP_218062_20250927_20251002_02_T1",
+          "LC08_L2SP_218063_20250927_20251002_02_T1",
+          "LC09_L2SP_218063_20251005_20251008_02_T1",
+          "LC08_L2SP_218062_20251029_20251122_02_T1",
+          "LC08_L2SP_218063_20251029_20251122_02_T1"
+        ],
+        "scene_clouds": [
+          1.51,
+          2.7,
+          5.64,
+          6.14,
+          1.19,
+          0.63,
+          0.34,
+          5.19,
+          2.43,
+          0.32
+        ],
+        "sensors": [
+          "Landsat 8",
+          "Landsat 9"
+        ],
+        "valid_days": {
+          "perimeter": {
+            "min": 4,
+            "mean": 5.40343437802923,
+            "share_lt3": 0
+          },
+          "roi": {
+            "min": 4,
+            "mean": 5.041803073943979,
+            "share_lt3": 0
+          }
+        }
+      }
+    },
+    "change_detection_dates": {
+      "t1": "2019-08-10",
+      "t2": "2025-09-27"
+    },
+    "checks": [
+      {
+        "criterion": "Same season (window start/end offset; mean day of the scenes)",
+        "t1": "2019-08-01 → 2019-10-31",
+        "t2": "2025-08-01 → 2025-10-31",
+        "value": "window offset 0 d; scene phase offset 1 d",
+        "ok": true,
+        "rule": "≤ 15 days"
+      },
+      {
+        "criterion": "Same window length",
+        "t1": "92 d",
+        "t2": "92 d",
+        "value": "0%",
+        "ok": true,
+        "rule": "difference ≤ 10%"
+      },
+      {
+        "criterion": "Window contains the Sentinel-2 date of the change mask",
+        "t1": "2019-08-10 ✓",
+        "t2": "2025-09-27 ✓",
+        "value": "",
+        "ok": true,
+        "rule": "both inside"
+      },
+      {
+        "criterion": "Clear days per window (similar sample)",
+        "t1": 6,
+        "t2": 6,
+        "value": "ratio 1.00",
+        "ok": true,
+        "rule": "≥ 3 days each; ratio ≥ 0.5"
+      },
+      {
+        "criterion": "Same maximum cloud cover",
+        "t1": "10%",
+        "t2": "10%",
+        "value": "",
+        "ok": true,
+        "rule": "identical"
+      },
+      {
+        "criterion": "Valid days per pixel in the analysis area (after cloud mask)",
+        "t1": "min 4, mean 5.6, <3: 0%",
+        "t2": "min 4, mean 5.0, <3: 0%",
+        "value": "",
+        "ok": true,
+        "rule": "min ≥ 2 (≥ 3 recommended)"
+      },
+      {
+        "criterion": "Sensors (informative)",
+        "t1": "Landsat 8",
+        "t2": "Landsat 8 + Landsat 9",
+        "value": "",
+        "ok": null,
+        "rule": "same Collection 2 Level 2 calibration"
+      }
+    ]
+  },
+  "extents": {
+    "perimeter": {
+      "file": "areas/urban_perimeter_thermal_reference.geojson",
+      "area_km2": 25.20277869009871,
+      "perimeter_km": 71.06983168359709,
+      "bbox_lonlat": [
+        -40.39723493243979,
+        -3.720993896936628,
+        -40.31142791071113,
+        -3.643453473179309
+      ]
+    },
+    "roi": {
+      "file": "areas/analysis_area_roi.geojson",
+      "area_km2": 1.6042818099878788,
+      "perimeter_km": 5.746451120845938,
+      "bbox_lonlat": [
+        -40.39295066282453,
+        -3.66674817142431,
+        -40.37663058458327,
+        -3.651816506201169
+      ]
+    }
+  },
+  "raster_naming": {
+    "roi": "<product>_<site>_...",
+    "perimeter": "<product>_<site>_perimeter_..."
+  },
+  "analysis_settings": {
+    "reference_mode": "Urban perimeter KML",
+    "reference_kml": "/content/drive/MyDrive/Framework_Analise_Termica/Perimetro_Urbano_Sobral.kml",
+    "unet_threshold": 45,
+    "grid_cell_size_m": 90,
+    "grid_built_threshold": 0.5,
+    "grid_change_indices": "SAVI, DBSI",
+    "indices_analysed": [
+      "SAVI",
+      "DBSI",
+      "NBAI"
+    ],
+    "rainfall_days": 30
+  },
+  "files": [
+    "README.txt",
+    "areas/analysis_area_roi.geojson",
+    "areas/urban_perimeter_thermal_reference.geojson",
+    "run_metadata.json",
+    "tables/cd_benchmark.csv",
+    "tables/cd_benchmark_meta.json",
+    "tables/class_areas.csv",
+    "tables/extent_summary.csv",
+    "tables/grid_cells.csv",
+    "tables/grid_summary.json",
+    "tables/joint_regression_samples.csv",
+    "tables/joint_regression_summary.json",
+    "tables/rainfall_antecedent.csv",
+    "tables/reference_stats.csv",
+    "tables/robustness_scenarios.csv",
+    "tables/zonal_built_vs_unbuilt.json"
+  ]
+}

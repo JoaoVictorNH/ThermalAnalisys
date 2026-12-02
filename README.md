@@ -1,4 +1,4 @@
-# ThermalAnalisys — v0.11
+# ThermalAnalisys — v0.13
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23632373.svg)](https://doi.org/10.5281/zenodo.23632373)
 
@@ -159,6 +159,28 @@ Written to `<project>/Results/<site>/validation_<T1>_<T2>/` (plus a `.zip`) as p
 Consistency checks are listed in the package `README.txt` (e.g. the perimeter mean of LST equals μ, and the perimeter
 SUHI has mean 0 and standard deviation 1).
 
+### Results of the application (Sobral, Zone A)
+
+[`Results/A_Zone/validation_median_201908_202508/`](Results/A_Zone/validation_median_201908_202508/README.txt) holds the
+validation package of the run reported in the paper: analysis area of 1.6 km² and urban perimeter of 25.2 km² as
+thermal reference, change mask from the images of 2019-08-10 and 2025-09-27, thermal data as the seasonal median of
+six clear Landsat days per year (August–October 2019 and 2025). Where each result of the paper comes from:
+
+| Result | File |
+|---|---|
+| Thermal results under three choices of dates (paper Table 2) | `tables/robustness_scenarios.csv` |
+| Built / changed / stable cells, dose–response, controlled regression, strata of initial LST (paper Figure 3) | `tables/grid_summary.json`, `tables/grid_cells.csv` |
+| Joint contribution of ΔSAVI, ΔDBSI, ΔNBAI | `tables/joint_regression_summary.json`, `tables/joint_regression_samples.csv` |
+| Reference μ, σ and °C class limits; statistics of the analysis area and the perimeter | `tables/reference_stats.csv`, `tables/extent_summary.csv`, `tables/class_areas.csv` |
+| Antecedent rainfall of each clear day | `tables/rainfall_antecedent.csv` |
+| Dates, image IDs, thresholds and comparability checks | `run_metadata.json` |
+
+The package was written on 2026-10-25 and records `framework_version` 0.03, the number the code carried then. The
+modules that compute these results (`stats_analysis.py`, `robustness.py`, `thermal_composite.py`) are identical in
+this release. That run used a U-Net threshold of 45 (`analysis_settings.unet_threshold`); the accuracy in
+`Validation/` is reported at the default threshold of 50. Rasters are not versioned (`Data/` is ignored); cell 10.2
+re-exports them.
+
 ---
 
 ## Validation of the change detection
@@ -223,7 +245,8 @@ Validation area in Sobral, 2016–2023; 77,562 pixels of 10 m inside the referen
 - Changes between versions: [`CHANGELOG.md`](CHANGELOG.md). Releases are archived on Zenodo: the concept DOI
   [10.5281/zenodo.23632373](https://doi.org/10.5281/zenodo.23632373) cites all versions and always resolves to the latest;
   each version has its own DOI (v0.10: [10.5281/zenodo.23632408](https://doi.org/10.5281/zenodo.23632408);
-  v0.11: [10.5281/zenodo.23632662](https://doi.org/10.5281/zenodo.23632662)).
+  v0.11: [10.5281/zenodo.23632662](https://doi.org/10.5281/zenodo.23632662);
+  v0.12: [10.5281/zenodo.23642764](https://doi.org/10.5281/zenodo.23642764)).
 - To cite the software, use the **Cite this repository** button (from [`CITATION.cff`](CITATION.cff)) or the Zenodo record.
 - **License:** the code is released under the [MIT License](LICENSE). The pre-trained change detection weights are
   the work of Hafner, Ban and Nascetti (2023) and are not covered by this license; Landsat, Sentinel, CHIRPS and JRC data

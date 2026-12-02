@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased (after v0.11)
+## v0.13 — 2026-12-02
+
+- **Results of the application archived**: `Results/A_Zone/validation_median_201908_202508/` (validation package of
+  cell 10.4: geometries, run metadata and tables) with the outputs reported in the paper (date scenarios, grid
+  analysis, joint regression, reference statistics, antecedent rainfall). README section mapping each result to its file.
+- Version number updated in the README, the notebook header and `modulos/__init__.py` (v0.12 still showed 0.11).
+
+## v0.12 — 2026-10-25
 
 - **MIT License** (`LICENSE`); `.zenodo.json` and `CITATION.cff` updated. Zenodo metadata (`.zenodo.json`, `CITATION.cff`) completed: full author names and affiliations, description, keywords, related works; the concept DOI 10.5281/zenodo.23632373 cites all versions.
 - Download link of the pre-trained weights in the README and in cell 6.1.

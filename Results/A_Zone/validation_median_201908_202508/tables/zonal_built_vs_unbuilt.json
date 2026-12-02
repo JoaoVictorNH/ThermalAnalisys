@@ -1,0 +1,67 @@
+{
+  "differences": {
+    "delta_lst": -2.2936074160422932,
+    "delta_uhi": -0.9637255547166634
+  },
+  "stats_change": {
+    "delta_index": {
+      "mean": -0.03309945031600784,
+      "median": -0.029146447087720934,
+      "std": 0.03138584304778517,
+      "min": -0.16234756477642923,
+      "max": 0.028374394142506754,
+      "count": 187
+    },
+    "delta_lst": {
+      "mean": -0.5121340915906877,
+      "median": -1.29542957999994,
+      "std": 2.025383780414766,
+      "min": -2.8061944199998266,
+      "max": 8.661262680000299,
+      "count": 187
+    },
+    "delta_uhi": {
+      "mean": -0.533595907185039,
+      "median": -0.8905534765792624,
+      "std": 0.8598041838497404,
+      "min": -1.5036162277624894,
+      "max": 3.495758277306713,
+      "count": 187
+    }
+  },
+  "stats_no_change": {
+    "delta_index": {
+      "mean": -0.01994064761295874,
+      "median": -0.014019121462668871,
+      "std": 0.035242481658589,
+      "min": -0.16188684111840015,
+      "max": 0.075126526155668,
+      "count": 1577
+    },
+    "delta_lst": {
+      "mean": 1.7814733244516057,
+      "median": 1.5573353625017674,
+      "std": 2.162925729682671,
+      "min": -2.8980537075018162,
+      "max": 8.661262680000029,
+      "count": 1577
+    },
+    "delta_uhi": {
+      "mean": 0.43012964753162436,
+      "median": 0.3051672550466988,
+      "std": 0.9597601632758982,
+      "min": -1.4808503184134978,
+      "max": 3.4832297196242687,
+      "count": 1577
+    }
+  },
+  "statistics": {
+    "p_mannwhitney_lst": 6.425401573893479e-43,
+    "p_mannwhitney_uhi": 5.455850107640548e-43,
+    "cohens_d_lst": -1.0930959776237772,
+    "cohens_d_uhi": -1.0562488124948024
+  },
+  "interpretation": "Areas with new construction warmed LESS than control areas (Δ = -2.29 °C). The difference is statistically significant (Mann-Whitney U, p=0.0000), large effect (d=-1.093). Result contradicts the central hypothesis. Probable cause: replacement of bare/agricultural soil with pre-existing high LST.",
+  "n_change_pixels": 1721,
+  "n_total_pixels": 30561
+}
